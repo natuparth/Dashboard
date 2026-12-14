@@ -1,34 +1,50 @@
 <div class="graphHeader">
   <div class="heading">Daily Visitors</div>
   <div class="monthSelector">
-
-    <div>{{monthSelected.name}}</div>
-    <div style="display:grid; margin-left: 20px;">
-      <i class="fa fa-caret-up" style="color: gray;" (click)="changeMonth(1)"></i>
-      <i class="fa fa-caret-down" style="color: gray; margin-top: -5px" (click)="changeMonth(-1)"></i>
-
+    <div>{{ monthSelected.name }}</div>
+    <div style="display: grid; margin-left: 20px">
+      <i
+        class="fa fa-caret-up"
+        style="color: gray"
+        (click)="changeMonth(1)"
+      ></i>
+      <i
+        class="fa fa-caret-down"
+        style="color: gray; margin-top: -5px"
+        (click)="changeMonth(-1)"
+      ></i>
     </div>
   </div>
   <div class="yearSelector">
-
-    <div>{{year}}</div>
-    <div style="display:grid; margin-left: 20px;">
-      <i class="fa fa-caret-up" style="color: gray;" (click)="changeYear(1)"></i>
-      <i class="fa fa-caret-down" style="color: gray; margin-top: -5px" (click)="changeYear(-1)"></i>
-
+    <div>{{ year }}</div>
+    <div style="display: grid; margin-left: 20px">
+      <i class="fa fa-caret-up" style="color: gray" (click)="changeYear(1)"></i>
+      <i
+        class="fa fa-caret-down"
+        style="color: gray; margin-top: -5px"
+        (click)="changeYear(-1)"
+      ></i>
     </div>
   </div>
 </div>
 <div id="chart" class="graphContainer">
-  <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [dataLabels]="chartOptions.dataLabels"
-    [plotOptions]="chartOptions.plotOptions" [yaxis]="chartOptions.yaxis" [xaxis]="chartOptions.xaxis"
-    [fill]="chartOptions.fill" [grid]="chartOptions.grid"></apx-chart>
+  <apx-chart
+    [series]="chartOptions.series"
+    [chart]="chartOptions.chart"
+    [dataLabels]="chartOptions.dataLabels"
+    [plotOptions]="chartOptions.plotOptions"
+    [yaxis]="chartOptions.yaxis"
+    [xaxis]="chartOptions.xaxis"
+    [fill]="chartOptions.fill"
+    [grid]="chartOptions.grid"
+  ></apx-chart>
 </div>
 <div class="cardsContainer">
   <div class="card">
     <div class="header">Realtime Users</div>
     <div class="number">56</div>
-    <div class="percentage">+9.8%
+    <div class="percentage">
+      +9.8%
       <span><i class="fa fa-external-link-square grow"></i></span>
     </div>
     <app-areachart [color]="colors[0]"></app-areachart>
@@ -36,7 +52,8 @@
   <div class="card">
     <div class="header">total visits</div>
     <div class="number">54,598</div>
-    <div class="percentage red">-11.9%
+    <div class="percentage red">
+      -11.9%
       <span><i class="fa fa-external-link-square decrease"></i></span>
     </div>
     <app-areachart [color]="colors[1]"></app-areachart>
@@ -44,7 +61,8 @@
   <div class="card">
     <div class="header">bounce rate</div>
     <div class="number">73.67</div>
-    <div class="percentage">+12.2%
+    <div class="percentage">
+      +12.2%
       <span><i class="fa fa-external-link-square grow"></i></span>
     </div>
     <app-areachart [color]="colors[2]"></app-areachart>
@@ -52,64 +70,73 @@
   <div class="card">
     <div class="header">visit duration</div>
     <div class="number">1m 4s</div>
-    <div class="percentage">+19.6%
+    <div class="percentage">
+      +19.6%
       <span><i class="fa fa-external-link-square grow"></i></span>
     </div>
     <app-areachart [color]="colors[3]"></app-areachart>
   </div>
-
 </div>
 <div class="tableContainer">
   <div class="table1">
     <div class="header">Most Visited Pages</div>
     <table>
       <tr>
-        <th>
-          Page Name
-        </th>
+        <th>Page Name</th>
         <th>visitors</th>
         <th>unique page visits</th>
         <th>bounce rate</th>
         <th></th>
       </tr>
-      <tr style="height: 4.2vh;" *ngFor="let item of table1Data">
-        <td>
-          {{item.pn}}
-          <span class="iconSquare"><i class="fa fa-external-link fa-lg"></i></span>
-        </td>
-        <td>{{item.v}}</td>
-        <td>{{item.upv}}</td>
-        <td>{{item.br}}</td>
-        <td>
-          <app-areachart [color]="colors[0]" [width]="'40%'" [height]="'30'" [sparkLine]="'true'"> </app-areachart>
-        </td>
-      </tr>
-
+      @for (item of table1Data; track item) {
+        <tr style="height: 4.2vh">
+          <td>
+            {{ item.pn }}
+            <span class="iconSquare"
+              ><i class="fa fa-external-link fa-lg"></i
+            ></span>
+          </td>
+          <td>{{ item.v }}</td>
+          <td>{{ item.upv }}</td>
+          <td>{{ item.br }}</td>
+          <td>
+            <app-areachart
+              [color]="colors[0]"
+              [width]="'40%'"
+              [height]="'30'"
+              [sparkLine]="'true'"
+            >
+            </app-areachart>
+          </td>
+        </tr>
+      }
     </table>
   </div>
   <div class="table2">
     <div class="header">Social Media Traffic</div>
     <table>
       <tr>
-        <th>
-          Network
-        </th>
-        <th>
-          Visitors
-        </th>
+        <th>Network</th>
+        <th>Visitors</th>
 
         <th></th>
       </tr>
-      <tr style="height: 4.2vh;" *ngFor="let item of table2Data">
-        <td>
-          {{item.network}}
-        </td>
-        <td>{{item.visitors}}</td>
-        <td> <progress style="height: 5px;" max="100" value="{{item.progress}}"></progress></td>
-        <!-- <td ><app-areachart [color]="colors[0]" [width]="'40%'" [height]="'30'" [sparkLine]="'true'">  </app-areachart></td> -->
-      </tr>
-
+      @for (item of table2Data; track item) {
+        <tr style="height: 4.2vh">
+          <td>
+            {{ item.network }}
+          </td>
+          <td>{{ item.visitors }}</td>
+          <td>
+            <progress
+              style="height: 5px"
+              max="100"
+              value="{{ item.progress }}"
+            ></progress>
+          </td>
+          <!-- <td ><app-areachart [color]="colors[0]" [width]="'40%'" [height]="'30'" [sparkLine]="'true'">  </app-areachart></td> -->
+        </tr>
+      }
     </table>
   </div>
-
 </div>
